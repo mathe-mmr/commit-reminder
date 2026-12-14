@@ -23,6 +23,9 @@
     "url": "https://github.com/mathe-mmr/commit-reminder.git"
   },
   "activationEvents": [],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "configuration" : {
