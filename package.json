@@ -1,6 +1,8 @@
 {
   "name": "commit-reminder",
   "displayName": "Commit Reminder",
+  "publisher": "MatheusM",
+  "license": "MIT",
   "description": "An extension that reminds you to commit periodically.",
   "version": "0.0.1",
   "engines": {
@@ -9,6 +11,17 @@
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "commit reminder",
+    "reminder",
+    "productivity",
+    "git commit reminder",
+    "git reminder"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mathe-mmr/commit-reminder.git"
+  },
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
