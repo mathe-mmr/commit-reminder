@@ -13,10 +13,6 @@
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      {
-        "command": "commit-reminder.helloWorld",
-        "title": "Hello World"
-      }
     ]
   },
   "scripts": {
