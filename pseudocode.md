@@ -24,6 +24,3 @@ loop {
 
     sleep(1 minute)
 }
-
-so basically, we make a config where you specify the interval between commit reminders
-if you havent commited since that reminder
