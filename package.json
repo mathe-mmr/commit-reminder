@@ -12,6 +12,17 @@
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
+    "configuration" : {
+      "title": "Git Commit Reminder",
+      "type": "object",
+      "properties": {
+        "commitReminder.reminderInterval" : {
+          "type": "number",
+          "default": 600,
+          "description" : "Interval (in seconds) between each commit reminder."
+        }
+      }
+    },
     "commands": [
     ]
   },
