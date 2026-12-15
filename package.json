@@ -22,7 +22,9 @@
     "type": "git",
     "url": "https://github.com/mathe-mmr/commit-reminder.git"
   },
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "extensionDependencies": [
     "vscode.git"
   ],
