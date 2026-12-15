@@ -15,7 +15,7 @@ async function getGitApi(): Promise<GitAPI | undefined> {
   return extension.getAPI(1);
 }
 
-export async function getCommitTimestamp() {
+export async function getCommitTimestamp(): Promise<number>{
     const git = await getGitApi();
     let repo = git?.repositories[0];
 
@@ -23,8 +23,11 @@ export async function getCommitTimestamp() {
         const latestCommit = await repo.getCommit('HEAD');
         const commitDate = latestCommit?.authorDate;
 
-        const commitTimestamp = commitDate?.valueOf;
-    }
+        const commitTimestamp = commitDate?.valueOf();
+
+        return commitTimestamp ?? 0;
+      }
+    return 0;
 }
 
 // uhhh so basically, 
