@@ -39,8 +39,7 @@ async function mainInner(startTime: number, lastReminder: number): Promise<numbe
 
     const stringCommitElapsed = millisToString(millisSinceCommit);
 
-
-    console.log("Time since commit: %d | Interval between commit: %d | Time since last reminder: %d | Time since start: %d | Last Commit: ${millisSinceCommit}", millisSinceCommit, reminderIntervalMs, millisSinceLastReminder, startTime);
+    console.log("Time since commit: %d | Interval between commit: %d | Time since last reminder: %d | Time since start: %d | Last Commit: %s", millisSinceCommit, reminderIntervalMs, millisSinceLastReminder, startTime, stringCommitElapsed);
 
     if ((millisSinceCommit > reminderIntervalMs) && (millisSinceLastReminder > intervalBetweenReminder)) {
         console.log("Commit time!");
