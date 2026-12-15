@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { GitExtension, API as GitAPI} from '../@types/git';
+import { GitExtension, API as GitAPI} from './@types/git';
 
 async function getGitApi(): Promise<GitAPI | undefined> {
   const gitExtension = vscode.extensions.getExtension<GitExtension>('vscode.git');
@@ -15,12 +15,15 @@ async function getGitApi(): Promise<GitAPI | undefined> {
   return extension.getAPI(1);
 }
 
-export async function getLatestCommitDate() {
+export async function getCommitTimestamp() {
     const git = await getGitApi();
     let repo = git?.repositories[0];
 
     if (repo) {
         const latestCommit = await repo.getCommit('HEAD');
+        const commitDate = latestCommit?.authorDate;
+
+        const commitTimestamp = commitDate?.valueOf;
     }
 }
 
