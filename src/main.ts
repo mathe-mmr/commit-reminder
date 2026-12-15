@@ -21,11 +21,18 @@ export async function main() {
 // * so, basically, three things are checked 
 
 async function mainInner(start_time: number, lastReminder: number): Promise<number> {
-    const reminderInterval = vscode.workspace.getConfiguration('commitReminder.reminderInterval');
+    const reminderInterval = vscode.workspace.getConfiguration('commitReminder').get<number>('reminderInterval', 600);
+    const reminderIntervalMs = reminderInterval * 1000;
+
     const lastCommit = await getCommitTimestamp();
     const currentTime = Date.now().valueOf();
     const millisSinceCommit = currentTime - lastCommit; 
-    console.log("Time since commit: %d | Interval between commit: %d", millisSinceCommit, reminderInterval);
+    
+    console.log("Time since commit: %d | Interval between commit: %d", millisSinceCommit, reminderIntervalMs);
+
+    if (millisSinceCommit > reminderIntervalMs) {
+        console.log("Commit time!0");
+    }
 
     return 0;
 }
