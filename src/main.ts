@@ -51,7 +51,7 @@ async function mainInner(startTime: number, lastReminder: number, context: vscod
 
     if ((millisSinceCommit > reminderIntervalMs) && (millisSinceLastReminder > intervalBetweenReminder) && (timeSinceStart > intervalBetweenReminder)) {
         console.log("Commit time!");
-        vscode.window.showInformationMessage(`You haven't commited in: ${stringCommitElapsed}. Please commit as soon as possible`, {modal: true});
+        vscode.window.showInformationMessage(`Your last commit was: ${stringCommitElapsed}. Please commit as soon as possible`, {modal: true});
         return Date.now().valueOf();
     }
 
