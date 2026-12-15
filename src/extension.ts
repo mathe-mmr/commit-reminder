@@ -1,8 +1,8 @@
 import * as vscode from 'vscode';
-import { GitExtension, API as GitAPI } from './@types/git';
+import {main} from './main'
 
 export function activate(context: vscode.ExtensionContext) {
-
+    main();
 }
 
 // This method is called when your extension is deactivated
