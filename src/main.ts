@@ -1,12 +1,13 @@
 import { getCommitTimestamp } from "./git"
 
 export async function main() {
+    let start_time = Date.now().valueOf();
     setInterval(() => {
-        mainInner()
-    } , 1);
+        mainInner(start_time)
+    } , 1000);
 }
 
-async function mainInner() {
+async function mainInner(start_time: number) {
     let last_commit = await getCommitTimestamp();
-    console.log("INTERVALO")
+    console.log("Last commit: {}", last_commit);
 }
