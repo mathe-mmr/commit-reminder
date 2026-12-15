@@ -8,6 +8,8 @@ export async function main() {
     const startTime = Date.now().valueOf();
 
     statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 80);
+    statusBarItem.text = 'Starting...'; // * this is def wrong
+    statusBarItem.show();
 
     let lastReminder = 0;
     let running = false;
@@ -39,7 +41,7 @@ async function mainInner(startTime: number, lastReminder: number): Promise<numbe
 
     const stringCommitElapsed = millisToString(millisSinceCommit);
 
-    console.log("Time since commit: %d | Interval between commit: %d | Time since last reminder: %d | Time since start: %d | Last Commit: %s", millisSinceCommit, reminderIntervalMs, millisSinceLastReminder, startTime, stringCommitElapsed);
+    statusBarItem.text = `Last Commit: ${stringCommitElapsed}`;
 
     if ((millisSinceCommit > reminderIntervalMs) && (millisSinceLastReminder > intervalBetweenReminder)) {
         console.log("Commit time!");
