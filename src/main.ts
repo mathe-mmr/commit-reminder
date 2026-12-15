@@ -1,8 +1,14 @@
 import { getCommitTimestamp } from "./git"
+import {millisToString} from "./utils"
 import * as vscode from "vscode";
+    
+let statusBarItem: vscode.StatusBarItem;
 
 export async function main() {
     const startTime = Date.now().valueOf();
+
+    statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 80);
+
     let lastReminder = 0;
     let running = false;
     setInterval(async () => {
@@ -31,7 +37,10 @@ async function mainInner(startTime: number, lastReminder: number): Promise<numbe
     const millisSinceLastReminder = currentTime - lastReminder;
     const intervalBetweenReminder = 120 * 1000;
 
-    console.log("Time since commit: %d | Interval between commit: %d | Time since last reminder: %d | Time since start: %d", millisSinceCommit, reminderIntervalMs, millisSinceLastReminder, startTime);
+    const stringCommitElapsed = millisToString(millisSinceCommit);
+
+
+    console.log("Time since commit: %d | Interval between commit: %d | Time since last reminder: %d | Time since start: %d | Last Commit: ${millisSinceCommit}", millisSinceCommit, reminderIntervalMs, millisSinceLastReminder, startTime);
 
     if ((millisSinceCommit > reminderIntervalMs) && (millisSinceLastReminder > intervalBetweenReminder)) {
         console.log("Commit time!");
