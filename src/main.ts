@@ -46,5 +46,5 @@ async function mainInner(startTime: number, lastReminder: number): Promise<numbe
         return Date.now().valueOf();
     }
 
-    return 0;
+    return lastReminder;
 }
