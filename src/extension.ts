@@ -1,10 +1,7 @@
 import * as vscode from 'vscode';
+import { GitExtension, API as GitAPI } from './@types/git';
 
 export function activate(context: vscode.ExtensionContext) {
-	console.log('Congratulations, your extension "commit-reminder" is now active!');
-
-	const gitExtension = vscode.extensions.getExtension<GitExtension>('vscode.git').exports;
-	const api = gitExtension.getAPI(1);	
 
 }
 
