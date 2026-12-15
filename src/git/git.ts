@@ -14,6 +14,3 @@ async function getGitApi(): Promise<GitAPI | undefined> {
 
   return extension.getAPI(1);
 }
-
-// This method is called when your extension is deactivated
-export function deactivate() {}
