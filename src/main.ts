@@ -2,14 +2,17 @@ import { getCommitTimestamp } from "./git"
 import * as vscode from "vscode";
 
 export async function main() {
-    const start_time = Date.now().valueOf();
+    const startTime = Date.now().valueOf();
+    let lastReminder = 0;
     setInterval(() => {
-        mainInner(start_time)
+        mainInner(startTime, lastReminder)
     } , 1000);
 }
 
+// * so, basically, three things are checked 
+
 async function mainInner(start_time: number) {
-    const reminderInterval = vscode.workspace.getConfiguration('reminderInterval');
+    const reminderInterval = vscode.workspace.getConfiguration('commitReminder.reminderInterval');
     const lastCommit = await getCommitTimestamp();
     const currentTime = Date.now().valueOf();
     const millisSinceCommit = currentTime - lastCommit; 
